@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orana Velarde | Writer, Designer, Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a5c;--paper:#fbfaff;--gold:#ffbe0b;--pink:#e6177a;--teal:#08a6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:19px/1.6 Newsreader,Georgia,serif;overflow-x:hidden}
+h1,h2,h3,nav,.btn,button{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+h1{font-size:clamp(3rem,9vw,8rem);line-height:.92;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,5vw,4rem);line-height:1;margin-bottom:28px}
+a{color:inherit}img{display:block;max-width:100%}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding:14px 5vw;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav div{display:flex;flex-wrap:wrap;gap:18px}
+nav a{text-decoration:none}nav a.on{box-shadow:0 -9px 0 var(--gold) inset}
+section{padding:80px 5vw}
+.page{display:none}.page.on{display:block;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150% at 50% 0)}}
+.btn{display:inline-block;border:2px solid var(--ink);border-radius:50px;padding:12px 28px;background:var(--gold);text-decoration:none;font-weight:800;box-shadow:5px 5px 0 var(--ink);transition:.2s;cursor:pointer;color:var(--ink);font-size:1rem}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.desk{position:relative;min-height:92vh;display:flex;align-items:center}
+.desk .txt{position:relative;z-index:2;max-width:700px;pointer-events:none}
+.desk .btn{pointer-events:auto}
+.desk p{font-size:1.5rem;margin:24px 0;max-width:24ch}
+.card{position:absolute;width:clamp(100px,17vw,230px);padding:8px 8px 30px;background:#fff;box-shadow:0 14px 30px #1d1a5c40;cursor:grab;touch-action:none;rotate:var(--r);animation:float 5s ease-in-out infinite alternate}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
+@keyframes float{to{translate:0 -16px}}
+.band{overflow:hidden;background:var(--pink);color:#fff;padding:18px 0;rotate:-2deg;scale:1.03;font:800 2rem 'Bricolage Grotesque',sans-serif;white-space:nowrap}
+.band div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.doors{display:flex;gap:12px;height:460px}
+.doors a{flex:1;position:relative;overflow:hidden;border-radius:200px 200px 16px 16px;transition:flex .6s;background:var(--ink)}
+.doors a:hover,.doors a:focus{flex:2.6}
+.doors img{width:100%;height:100%;object-fit:cover}
+.doors span{position:absolute;bottom:16px;left:16px;background:var(--gold);padding:4px 18px;border-radius:30px;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+.rows a{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center;padding:26px 0;border-top:2px solid var(--ink);text-decoration:none;transition:.35s}
+.rows a:hover{padding-left:24px;background:var(--gold)}
+.rows img{width:220px;height:130px;object-fit:cover;rotate:3deg;transition:.35s}
+.rows a:hover img{rotate:-3deg;scale:1.1}
+details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+details a{display:block;margin:8px 0}
+.wall{columns:3 240px;column-gap:18px}
+.wall img{width:100%;margin-bottom:18px;border-radius:10px;cursor:zoom-in;transition:.35s}
+.wall img:hover{rotate:-2deg;scale:1.03;box-shadow:12px 12px 0 var(--teal)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}.filters .on{background:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 40px}
+.chips span{border:2px solid var(--ink);border-radius:30px;padding:4px 16px;transition:.2s}.chips span:hover{background:var(--teal);rotate:-5deg}
+.dark{background:var(--ink);color:var(--paper)}
+form{display:grid;gap:14px;max-width:600px}
+input,textarea,select{font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;width:100%}
+#zoom{position:fixed;inset:0;z-index:50;background:#1d1a5cee;display:none;place-items:center;padding:4vw;cursor:zoom-out}
+#zoom img{max-height:88vh}
+footer{padding:60px 5vw;background:var(--gold)}
+footer a{margin-right:20px}
+@media(max-width:700px){.doors{flex-direction:column;height:600px}.doors a{border-radius:16px}.rows a{grid-template-columns:1fr}.desk{flex-direction:column;justify-content:flex-start;min-height:100vh}.desk .card{top:auto!important;bottom:3%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><a href="#home"><b>Orana Velarde</b></a><div>
+<a href="#home">About me</a><a href="#writing">Writing</a><a href="#design">Design</a><a href="#art">Art</a><a href="https://oranavelarde.com/blog-epically-creative/">Blog</a><a href="#work">Work with me</a></div></nav>
+
+<main>
+<div class="page" id="home">
+<section class="desk">
+<div class="txt"><h1>Hi, I’m<br>Orana</h1><p>Professional Writer with a background in Design</p><a class="btn" href="#work">Hire me</a></div>
+<div class="card" style="right:25%;top:6%;--r:-8deg"><img src="https://oranavelarde.com/wp-content/uploads/2025/09/BocVsiIj_400x400.jpg" alt="Orana Velarde">Orana</div>
+<div class="card" style="right:5%;top:22%;--r:7deg"><img src="https://oranavelarde.com/wp-content/uploads/2025/08/IMG_2041.jpeg" alt="Artwork by Orana">Art</div>
+<div class="card" style="right:22%;top:52%;--r:4deg"><img src="https://oranavelarde.com/wp-content/uploads/2024/10/4-Untitled-3.jpg" alt="Oranatura labels">Design</div>
+<div class="card" style="right:3%;top:64%;--r:-6deg"><img src="https://oranavelarde.com/wp-content/uploads/2025/10/Screenshot-2025-10-28-at-7.04.18-PM.png" alt="AI Design Trends article">Writing</div>
+</section>
+<div class="band"><div class="run">Visme · FontFabric · Elegant Themes · Freepik · SlideModel · Miro · WPEngine · </div></div>
+<section><h2>Words, layouts and paint</h2>
+<div class="doors">
+<a href="#writing"><img src="https://oranavelarde.com/wp-content/uploads/2025/08/1756123946831.jpeg" alt=""><span>Writing</span></a>
+<a href="#design"><img src="https://oranavelarde.com/wp-content/uploads/2024/10/2-Untitled-3.jpg" alt=""><span>Design</span></a>
+<a href="#art"><img src="https://oranavelarde.com/wp-content/uploads/2025/08/IMG_1713.jpeg" alt=""><span>Art</span></a>
+</div></section>
+<section class="dark"><h2>Let’s make magic together!</h2><p>Pricing is per project, so send me a message and let’s talk!</p><br><a class="btn" href="#work">Send a message</a></section>
+</div>
+
+<div class="page" id="writing">
+<section><h1>Writing</h1><p>I have written well over 300 articles. Here is some of my best and latest work.</p><br>
+<div class="rows">
+<a href="https://visme.co/blog/ai-design-trends/"><div><h3>AI Design Trends 2026 [According to the Experts]</h3>For the Visme Blog</div><img src="https://oranavelarde.com/wp-content/uploads/2025/10/Screenshot-2025-10-28-at-7.04.18-PM.png" alt=""></a>
+<a href="https://www.fontfabric.com/blog/fonts-for-luxury-branding/"><div><h3>Elevating Elegance: The Role of Fonts in Luxury Branding</h3>For the FontFabric Blog</div><img src="https://oranavelarde.com/wp-content/uploads/2025/08/Screenshot-2025-08-24-at-6.47.48-PM.png" alt=""></a>
+<a href="https://visme.co/blog/lean-canvas-business-model/"><div><h3>Lean Canvas Business Model: What It Is + How to Create One</h3>For the Visme Blog</div><img src="https://oranavelarde.com/wp-content/uploads/2025/08/Screenshot-2025-08-24-at-6.43.31-PM.png" alt=""></a>
+<a href="https://www.visme.co/certifications/free-design-course/"><div><h3>Digital Design Foundations: content and script</h3>A 12-lesson course for Visme Learning</div><img src="https://oranavelarde.com/wp-content/uploads/2025/08/1756123946831.jpeg" alt=""></a>
+</div></section>
+<section><h2>More by topic</h2>
+<details open><summary>Branding and typography</summary><a href="https://visme.co/blog/branding/">The Complete Guide to Branding</a><a href="https://visme.co/blog/font-psychology/">The Ultimate Guide to Font Psychology</a><a href="https://visme.co/blog/type-anatomy/">A Visual Guide to the Anatomy of Typography</a></details>
+<details><summary>Data visualization</summary><a href="https://visme.co/blog/data-visualization-types/">32 Data Visualization Types</a><a href="https://slidemodel.com/chart-vs-graph/">Chart vs. Graph (ghostwritten)</a></details>
+<details><summary>Marketing and project management</summary><a href="https://visme.co/blog/content-marketing-plan/">How to Create an Impactful Content Marketing Plan</a><a href="https://miro.com/project-management/what-is-a-project-charter/">What is a project charter? (ghostwritten)</a></details>
+</section></div>
+
+<div class="page" id="design"><section><h1>Design</h1><p>From logos to social media.</p><br>
+<div class="filters"><button class="btn on" data-f="all">All work</button><button class="btn" data-f="label">Product labels</button><button class="btn" data-f="logo">Logos</button><button class="btn" data-f="social">Social posts</button><button class="btn" data-f="info">Infographics</button></div>
+<div class="wall" id="dw">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/2-Untitled-3.jpg" alt="label by Orana Velarde" data-t="label" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/4-Untitled-3.jpg" alt="label by Orana Velarde" data-t="label" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/3-Untitled-3.jpg" alt="label by Orana Velarde" data-t="label" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/1-Slide-1-2.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/3-Untitled-2.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/2-Untitled-2.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/5-Untitled-2.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/Untitled.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/6-Untitled-2.jpg" alt="logo by Orana Velarde" data-t="logo" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/Visuals-for-AB-Testing.png" alt="social by Orana Velarde" data-t="social" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/Magenta-Featuring-Guest-in-Event-Instagram-Post.png" alt="social by Orana Velarde" data-t="social" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/Digital-Marketing-Workshop-Event-Instagram-Post.png" alt="social by Orana Velarde" data-t="social" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/project-2025-08-24_08-08_AM-scaled.png" alt="info by Orana Velarde" data-t="info" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/project-2025-08-24_08-08_AM-1.png" alt="info by Orana Velarde" data-t="info" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2024/10/Reasons-to-join-the-IBA.png" alt="info by Orana Velarde" data-t="info" loading="lazy">
+</div>
+<h2>Digital documents</h2><div class="chips">
+<a class="btn" href="https://oranavelarde.com/project/magazine-ot/">Ollanta Tours magazine</a><a class="btn" href="https://oranavelarde.com/project/catalog-boticaria-hanpikuy-orana-velarde-designs/">Hanpikuy catalog</a><a class="btn" href="https://oranavelarde.com/project/nomade-experiences-orana-velarde-designs/">Nomade Experiences proposal</a><a class="btn" href="https://oranavelarde.com/project/alice-in-tokyo-itinerary-orana-velarde-designs/">Alice in Tokyo itinerary</a><a class="btn" href="https://oranavelarde.com/project/369-2/">The Whether ebook</a></div></section></div>
+
+<div class="page" id="art"><section><h1>Art and illustration</h1><p>Tap a piece to see it large.</p><br><a class="btn" href="https://www.redbubble.com/people/OranaVelarde/shop">Visit my shop</a><br><br><div class="wall" id="aw">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/IMG_8959-scaled.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/IMG_2041.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/IMG_1713.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/Untitled_Artwork-scaled.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/FF4B252C-EA15-4334-8A99-88F1340B6C4A.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/F856C67B-8814-4AC2-9C60-B66C73A748B2-scaled.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2025/08/FB8B595E-362B-4136-8138-576C376EA0D7.jpeg" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.50.17-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.47.34-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.11.00-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.48.12-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.10.10-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+<img src="https://oranavelarde.com/wp-content/uploads/2022/10/Screen-Shot-2022-10-31-at-8.46.41-PM.png" alt="art by Orana Velarde" data-t="art" loading="lazy">
+</div></section></div>
+
+<div class="page" id="work"><section><h1>Let’s make magic together!</h1></section>
+<section><h2>Hire me to write</h2><div class="chips" data-c="Blogs,Articles,Case Studies,Landing Pages,Ebooks,White papers,Guides,Emails,Newsletters"></div>
+<h2>Hire me to design</h2><div class="chips" data-c="Logos,Visual Identity,Websites,Packaging Labels,Magazines,Catalogs,Reports,Proposals,Presentations,Social Media Content,Infographics"></div>
+<h2>Hire me to do both</h2><div class="chips" data-c="Brand Guidelines,Website UI/UX,Digital Documents,Social Media visuals and captions,Anything you might need!"></div>
+<p>Pricing is per project.</p><br>
+<form id="f"><input required placeholder="Name" aria-label="Name"><input required type="email" placeholder="Email address" aria-label="Email address"><select aria-label="Interest"><option>I’m interested in your design services</option><option>I’m interested in your writing</option><option>I need a combination of both</option><option>Something else</option></select><textarea required rows="4" placeholder="Message" aria-label="Message"></textarea><button class="btn">Send message</button><p id="ok" role="status"></p></form></section></div>
+</main>
+
+<footer><h2>Say hello</h2><a href="https://www.linkedin.com/in/orana-velarde-human-writer/">LinkedIn</a><a href="https://www.instagram.com/oranavelarde/">Instagram</a><a href="https://www.facebook.com/orana.velarde">Facebook</a><a href="https://oranavelarde.medium.com/">Medium</a></footer>
+<div id="zoom"><img alt="Enlarged artwork"></div>
+
+<script>
+const $=s=>document.querySelectorAll(s);
+$('.run').forEach(e=>e.textContent=e.textContent.repeat(4));
+$('[data-c]').forEach(e=>e.dataset.c.split(',').forEach(t=>{const s=document.createElement('span');s.textContent=t;e.append(s)}));
+function route(){const id=location.hash.slice(1),p=document.getElementById(id)?.classList.contains('page')?id:'home';
+$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$('nav div a').forEach(a=>a.classList.toggle('on',a.hash==='#'+p));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+let z=1;$('.card').forEach(c=>{let x=0,y=0,sx,sy,d;
+c.onpointerdown=e=>{d=1;sx=e.clientX-x;sy=e.clientY-y;c.style.zIndex=++z+2;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(d){x=e.clientX-sx;y=e.clientY-sy;c.style.transform=`translate(${x}px,${y}px)`}};
+c.onpointerup=c.onpointercancel=()=>d=0});
+$('[data-f]').forEach(b=>b.onclick=()=>{$('[data-f]').forEach(o=>o.classList.toggle('on',o===b));$('#dw img').forEach(i=>i.hidden=b.dataset.f!=='all'&&i.dataset.t!==b.dataset.f)});
+const Z=document.getElementById('zoom');
+$('.wall img').forEach(i=>i.onclick=()=>{Z.firstChild.src=i.src;Z.style.display='grid'});
+Z.onclick=()=>Z.style.display='none';addEventListener('keydown',e=>{if(e.key==='Escape')Z.onclick()});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='Demo form: your message was not sent. Connect a form service to receive messages.'};
+</script>
+</body>
+</html>
